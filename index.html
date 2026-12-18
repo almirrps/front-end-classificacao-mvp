@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Previsão de Recompra - Online Retail</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+    }
+    .header-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .badge {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge-online { background-color: #dcfce7; color: #166534; }
+    .badge-offline { background-color: #fee2e2; color: #991b1b; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background-color: #1d4ed8; }
+    .resultado {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .recompra-sim { background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .recompra-nao { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header-status">
+      <h1>Previsão de Recompra de Cliente</h1>
+      <span id="status-api" class="badge badge-offline">Verificando API...</span>
+    </div>
+
+    <form id="form-predicao">
+      <div class="grid">
+        <div>
+          <label for="recencia">Recência (dias desde última compra)</label>
+          <input type="number" id="recencia" min="0" value="15" required />
+        </div>
+        <div>
+          <label for="frequencia">Frequência (nº de pedidos)</label>
+          <input type="number" id="frequencia" min="1" value="4" required />
+        </div>
+        <div>
+          <label for="valorMonetario">Valor Monetário Total (£)</label>
+          <input type="number" id="valorMonetario" step="0.01" min="0.01" value="850.00" required />
+        </div>
+        <div>
+          <label for="qtdItens">Quantidade Total de Itens</label>
+          <input type="number" id="qtdItens" min="1" value="120" required />
+        </div>
+        <div>
+          <label for="variedadeProdutos">Variedade de Produtos Distintos</label>
+          <input type="number" id="variedadeProdutos" min="1" value="25" required />
+        </div>
+        <div>
+          <label for="isUk">Localização do Cliente</label>
+          <select id="isUk">
+            <option value="1" selected>Reino Unido (UK)</option>
+            <option value="0">Internacional (Fora do UK)</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Realizar Predição</button>
+    </form>
+
+    <div id="caixa-resultado" class="resultado"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size: 1.1rem; margin-top: 0;">Últimas Predições Registradas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Recência</th>
+          <th>Frequência</th>
+          <th>Valor (£)</th>
+          <th>Classe</th>
+          <th>Prob. Recompra</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-historico"></tbody>
+    </table>
+  </div>
+
+  <!-- Carrega primeiro a configuração da API e depois a lógica da aplicação -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
